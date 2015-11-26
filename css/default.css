@@ -6,14 +6,12 @@ body {
 }
 
 header {
-	width: 25em;
 	height: 4em;
 	
 	margin: 3.5em auto 1em auto;
 }
 
 footer {
-	width: 10em;
 	height: 1.5em;
 	margin: auto auto 1em auto;
 }
