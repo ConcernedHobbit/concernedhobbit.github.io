@@ -38,7 +38,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="../../style.css?v=15447bed" />
+    <link rel="stylesheet" href="../../style.css?v=3eda9809" />
     <link rel="me" href="https://mastodon.online/@eetu" />
   </head>
   <body class="p-jcv">
@@ -65,7 +65,30 @@
                 >JCV</a
               >
             </li>
+            <li><a href="../../fi/hobbies/">Harrastukset</a></li>
           </ul>
+          <details class="navpick">
+            <summary>
+              <svg
+                class="icon"
+                viewBox="0 0 448 512"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"
+                /></svg
+              ><span>JCV<span class="sr">, valikko</span></span>
+            </summary>
+            <ul class="menu">
+              <li><a href="../../fi/cv/">CV</a></li>
+              <li>
+                <a href="../../fi/jcv/" aria-current="page">Järjestö-CV</a>
+              </li>
+              <li><a href="../../fi/hobbies/">Harrastukset</a></li>
+            </ul>
+          </details>
           <a
             class="lang"
             href="../../jcv/"
@@ -521,6 +544,20 @@
         <p class="site-foot">Päivitetty marraskuussa 2026</p>
       </main>
     </div>
+    <script>
+      {
+        const nav = document.querySelector(".navpick");
+        document.addEventListener("click", (event) => {
+          if (nav.open && !nav.contains(event.target)) nav.open = false;
+        });
+        nav.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && nav.open) {
+            nav.open = false;
+            nav.querySelector("summary").focus();
+          }
+        });
+      }
+    </script>
     <script>
       {
         const picker = document.querySelector(".mailpick");

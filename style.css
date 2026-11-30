@@ -3,9 +3,10 @@
   font-weight: 400 900;
   font-display: swap;
   src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -13,9 +14,10 @@
   font-weight: 400 900;
   font-display: swap;
   src: url("fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
-    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
@@ -98,6 +100,13 @@ body {
   --wash-c: light-dark(rgb(167 139 250 / 0.2), rgb(124 58 237 / 0.2));
 }
 
+/* Stage gels: red, teal, amber. */
+.p-hobbies {
+  --wash-a: light-dark(rgb(239 68 68 / 0.22), rgb(220 38 38 / 0.22));
+  --wash-b: light-dark(rgb(20 184 166 / 0.24), rgb(13 148 136 / 0.24));
+  --wash-c: light-dark(rgb(245 158 11 / 0.16), rgb(217 119 6 / 0.12));
+}
+
 /* Gradient wash behind the top of the page, faded out downward. */
 body::before {
   content: "";
@@ -105,7 +114,8 @@ body::before {
   inset: 0 0 auto;
   height: 560px;
   z-index: -1;
-  background: radial-gradient(60% 70% at 18% 0%, var(--wash-a), transparent 70%),
+  background:
+    radial-gradient(60% 70% at 18% 0%, var(--wash-a), transparent 70%),
     radial-gradient(50% 60% at 82% 8%, var(--wash-b), transparent 70%),
     radial-gradient(40% 50% at 55% 30%, var(--wash-c), transparent 70%);
   mask-image: linear-gradient(to bottom, #000 40%, transparent);
@@ -806,6 +816,828 @@ h1 {
   }
 }
 
+/* Navigation: pills on wide screens; on phones one pill with the current page opens a menu. */
+.site nav {
+  position: relative;
+}
+
+.navpick {
+  display: none;
+}
+
+.navpick summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.navpick summary::-webkit-details-marker {
+  display: none;
+}
+
+.navpick summary .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+}
+
+.navpick[open] summary {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 30%, transparent);
+}
+
+/* The menu spans from the pill's left edge to the language button's right edge. */
+.navpick .menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    0 18px 40px -20px rgb(0 0 0 / 0.5);
+}
+
+.navpick .menu a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 9px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.navpick .menu a:hover {
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.navpick .menu a[aria-current="page"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (max-width: 560px) {
+  .pills {
+    display: none;
+  }
+
+  .navpick {
+    display: block;
+  }
+
+  .site .home {
+    white-space: nowrap;
+  }
+}
+
+/* Hobbies: stage lights in the hero. Two washes from off screen above the corners, the flash firing up out of the
+   photo toward the name, and LED-bar cells either side of the portrait. Each wash and the LED bars have a second
+   layer in a neighboring hue that fades in and out very slowly. */
+.p-hobbies {
+  --beam-l: light-dark(rgb(239 68 68 / 0.12), rgb(248 113 113 / 0.15));
+  --beam-l-alt: light-dark(rgb(236 72 153 / 0.11), rgb(244 114 182 / 0.14));
+  --beam-r: light-dark(rgb(20 184 166 / 0.13), rgb(45 212 191 / 0.13));
+  --beam-r-alt: light-dark(rgb(14 165 233 / 0.12), rgb(56 189 248 / 0.12));
+  --flash: light-dark(rgb(56 189 248 / 0.14), rgb(224 242 255 / 0.16));
+  --flash-core: light-dark(rgb(186 230 253 / 0.7), rgb(255 255 255 / 0.7));
+  --bar-a: light-dark(rgb(239 68 68 / 0.5), rgb(248 113 113 / 0.7));
+  --bar-b: light-dark(rgb(245 158 11 / 0.5), rgb(251 191 36 / 0.65));
+  --bar-c: light-dark(rgb(20 184 166 / 0.5), rgb(45 212 191 / 0.7));
+  --light-blend: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+  .p-hobbies {
+    --light-blend: screen;
+  }
+}
+
+.p-hobbies .site {
+  position: relative;
+  z-index: 2;
+}
+
+/* Photo size, and where the flash head sits in it. */
+.stage {
+  position: relative;
+  padding-bottom: 40px;
+  --ph: 312px;
+  --pw: 208px;
+  --head-x: 0.471;
+  --head-y: 0.13;
+  --head-w: calc(var(--pw) * 0.222);
+  --head-h: calc(var(--ph) * 0.05);
+}
+
+.stage > .portrait,
+.stage > .hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* The photo shifts sideways so the flash head sits under the middle of the name. */
+.stage > .portrait {
+  margin: 0 0 0 var(--photo-shift, -18px);
+}
+
+.stage .portrait img {
+  position: relative;
+  z-index: 1;
+}
+
+.stage .portrait figcaption {
+  margin-top: 8px;
+}
+
+.stage:has(.galpick:is(:hover, :focus-within, .open)) {
+  z-index: 10;
+}
+
+.rig-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  top: -150px;
+  width: 1100px;
+  height: 1100px;
+  margin-left: -550px;
+  transform-origin: 50% 0;
+  mix-blend-mode: var(--light-blend);
+  background: conic-gradient(
+    from 162deg at 50% 0,
+    transparent 0deg,
+    var(--c) 10deg,
+    var(--c) 26deg,
+    transparent 36deg
+  );
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 88%);
+}
+
+.beam-l {
+  left: calc(50% - 50vw - 80px);
+  transform: rotate(-40deg);
+  --c: var(--beam-l);
+}
+
+.beam-r {
+  left: calc(50% + 50vw + 80px);
+  transform: rotate(40deg);
+  --c: var(--beam-r);
+}
+
+.beam-l.alt {
+  --c: var(--beam-l-alt);
+}
+
+.beam-r.alt {
+  --c: var(--beam-r-alt);
+}
+
+/* The flash beam leaves the top of the flash head: an elliptical lens face, then a beam that widens up toward the name and fades. */
+.flash {
+  --rise: 200px;
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--pw) * var(--head-x) - 90px);
+  top: calc(var(--ph) * var(--head-y) - var(--rise));
+  width: 180px;
+  height: calc(var(--rise) + var(--head-h));
+  pointer-events: none;
+  mix-blend-mode: var(--light-blend);
+  filter: blur(3px);
+  mask-image: linear-gradient(to top, #000 35%, transparent 97%);
+}
+
+.flash::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--head-h);
+  clip-path: polygon(
+    calc(50% - var(--head-w) / 2) 100%,
+    calc(50% + var(--head-w) / 2) 100%,
+    100% 0,
+    0 0
+  );
+  background: linear-gradient(to top, var(--flash-core), var(--flash) 35%);
+}
+
+.flash::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - var(--head-w) / 2);
+  bottom: calc(var(--head-h) / 2);
+  width: var(--head-w);
+  height: var(--head-h);
+  border-radius: 50%;
+  background: var(--flash-core);
+}
+
+/* LED-bar cells: soft ovals peeking just past each side of the photo, top to bottom. */
+.ledbars {
+  --reach: 10px;
+  --cells: 11;
+  position: absolute;
+  z-index: 0;
+  left: calc(-1 * var(--reach));
+  top: calc((var(--ph) - var(--cells) * 24px) / 2);
+  width: calc(var(--pw) + 2 * var(--reach));
+  height: calc(var(--cells) * 24px);
+  pointer-events: none;
+  mix-blend-mode: var(--light-blend);
+  filter: blur(2.5px);
+  background: linear-gradient(
+    to bottom,
+    var(--bar-a),
+    var(--bar-b) 50%,
+    var(--bar-c)
+  );
+  mask-image:
+    radial-gradient(
+      var(--reach) 7px at var(--reach) 50%,
+      #000 30%,
+      transparent
+    ),
+    radial-gradient(
+      var(--reach) 7px at calc(100% - var(--reach)) 50%,
+      #000 30%,
+      transparent
+    );
+  mask-size: 100% 24px;
+  mask-repeat: repeat-y;
+}
+
+.ledbars.alt {
+  background: linear-gradient(
+    to bottom,
+    var(--bar-c),
+    var(--bar-a) 50%,
+    var(--bar-b)
+  );
+}
+
+/* The neighboring-hue layers fade in and out on long, offset cycles, so the light shifts without visibly moving. */
+.stage .alt {
+  opacity: 0;
+  animation: gel-drift 19s ease-in-out infinite;
+}
+
+.beam-r.alt {
+  animation-duration: 23s;
+  animation-delay: -7s;
+}
+
+.ledbars.alt {
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+@keyframes gel-drift {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Gallery link: raunio.kuvat.fi, with the organization galleries one hover or tap away. */
+.galpick {
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: stretch;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.galpick .cta-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px 0 18px;
+  border-radius: 999px 0 0 999px;
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+.galpick .cta-link:hover {
+  color: var(--accent);
+}
+
+.galpick-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--fg) 18%, transparent);
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.galpick-btn .icon {
+  width: 12px;
+  height: 12px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.galpick.open .galpick-btn {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.galpick.open .galpick-btn .icon {
+  transform: rotate(180deg);
+}
+
+.galpick :is(.cta-link, .galpick-btn):focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.galpick .menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: none;
+  min-width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    0 18px 40px -16px rgb(20 22 40 / 0.45);
+}
+
+/* Bridges the gap under the pill so the menu stays open on the way down. */
+.galpick .menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+
+.galpick.open .menu {
+  display: block;
+}
+
+@media (hover: hover) {
+  .galpick:hover .galpick-btn {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
+  }
+
+  .galpick:hover .galpick-btn .icon {
+    transform: rotate(180deg);
+  }
+
+  .galpick:hover .menu {
+    display: block;
+  }
+}
+
+.galpick .menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--fg);
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.galpick .menu a:hover {
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.galpick .menu a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.galpick .menu .addr {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The strip bleeds to the window's edges and drifts left on a loop. Visitors can drag or swipe it. */
+.film-wrap {
+  margin-bottom: 72px;
+}
+
+.film {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+}
+
+.film::-webkit-scrollbar {
+  display: none;
+}
+
+.film.dragging {
+  cursor: grabbing;
+}
+
+.film-track,
+.film-copy {
+  display: flex;
+}
+
+.film-track {
+  width: max-content;
+}
+
+.film figure {
+  flex: none;
+  margin: 0 12px 0 0;
+}
+
+.film img {
+  display: block;
+  width: auto;
+  height: 340px;
+  aspect-ratio: var(--ar);
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.film figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.film-nav {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.film-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.film-toggle:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.film-toggle .icon {
+  width: 10px;
+  height: 10px;
+}
+
+.film-toggle .when-on,
+.film-toggle .when-off {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.film-toggle .when-off,
+.paused .film-toggle .when-on {
+  display: none;
+}
+
+.paused .film-toggle .when-off {
+  display: inline-flex;
+}
+
+/* Photography and stage lighting sections. */
+.p-hobbies .section > h2 {
+  margin-bottom: 4px;
+}
+
+.p-hobbies figcaption {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.p-hobbies .film figcaption {
+  color: var(--fg);
+}
+
+.sec-lede {
+  margin: 18px 0 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.org-row {
+  margin-top: 24px;
+}
+
+.org-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-logos .tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+}
+
+.org-count {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.gear {
+  padding-top: 20px;
+}
+
+.gear-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.gear-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.gear-ico {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.gear-ico .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.show {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.show-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.show-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.show-body {
+  margin-top: 2px;
+}
+
+.show.has-pic .show-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Photos alternate sides down the list. */
+.show.has-pic:nth-of-type(n + 2) .show-body {
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.show.has-pic:nth-of-type(n + 2) .show-pic {
+  order: -1;
+}
+
+.show-pic {
+  margin: 12px 0 0;
+}
+
+.show-pic img {
+  display: block;
+  width: 200px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.about {
+  margin-top: 10px;
+  max-width: 34em;
+  font-size: 15px;
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 6px 16px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.spec dt {
+  color: var(--muted);
+}
+
+.rig {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rig li {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) auto;
+  gap: 0 8px;
+}
+
+.rig .qty,
+.rig .watt {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rig .watt {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.p-hobbies .site-foot {
+  margin-top: 64px;
+}
+
+/* On a phone one wash, from off screen at the top right, aimed past the photo onto the title and intro. */
+@media (max-width: 560px) {
+  .stage {
+    --ph: 216px;
+    --pw: 144px;
+    --photo-shift: 11px;
+    --beam-r: light-dark(rgb(20 184 166 / 0.17), rgb(45 212 191 / 0.18));
+    --beam-r-alt: light-dark(rgb(14 165 233 / 0.15), rgb(56 189 248 / 0.16));
+  }
+
+  .beam-l {
+    display: none;
+  }
+
+  .beam-r {
+    top: -70px;
+    width: 900px;
+    height: 1000px;
+    margin-left: -450px;
+    transform: rotate(31deg);
+    background: conic-gradient(
+      from 154deg at 50% 0,
+      transparent 0deg,
+      var(--c) 14deg,
+      var(--c) 38deg,
+      transparent 52deg
+    );
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  }
+
+  .flash {
+    --rise: 124px;
+    width: 130px;
+    left: calc(var(--pw) * var(--head-x) - 65px);
+  }
+
+  .ledbars {
+    --reach: 8px;
+    --cells: 8;
+  }
+
+  .galpick .menu a {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .film-wrap {
+    margin-bottom: 48px;
+  }
+
+  .film img {
+    height: 240px;
+    max-width: 78vw;
+  }
+
+  .film-toggle {
+    min-height: 44px;
+  }
+
+  .show.has-pic .show-body,
+  .show.has-pic:nth-of-type(n + 2) .show-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .show-pic,
+  .show.has-pic:nth-of-type(n + 2) .show-pic {
+    order: -1;
+    margin: 12px 0 4px;
+  }
+
+  .show-pic img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .spec {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .gear-list li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  .gear-ico {
+    padding-top: 4px;
+  }
+}
+
+/* Without motion the lights hold still and the strip is a plain scroller. */
+@media (prefers-reduced-motion: reduce) {
+  .stage .alt {
+    animation: none;
+  }
+
+  .film {
+    mask-image: none;
+  }
+
+  .film-copy,
+  .film-nav {
+    display: none;
+  }
+}
+
 @media print {
   @page {
     margin: 14mm 16mm;
@@ -832,6 +1664,12 @@ h1 {
 
   body::before,
   body::after,
+  .rig-lights,
+  .flash,
+  .ledbars,
+  .galpick,
+  .film-copy,
+  .film-nav,
   .mailpick,
   .site nav,
   .site-foot {
