@@ -68,7 +68,10 @@ figure {
   margin: 0;
 }
 
+/* Short pages reserve the scrollbar's space too, and cqw measures the width without it. */
 html {
+  scrollbar-gutter: stable;
+  container-type: inline-size;
   background: var(--bg);
   color: var(--fg);
   -webkit-text-size-adjust: 100%;
@@ -990,13 +993,13 @@ h1 {
 }
 
 .beam-l {
-  left: calc(50% - 50vw - 80px);
+  left: calc(50% - 50cqw - 80px);
   transform: rotate(-40deg);
   --c: var(--beam-l);
 }
 
 .beam-r {
-  left: calc(50% + 50vw + 80px);
+  left: calc(50% + 50cqw + 80px);
   transform: rotate(40deg);
   --c: var(--beam-r);
 }
@@ -1256,8 +1259,8 @@ h1 {
 }
 
 .film {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100cqw;
+  margin-left: calc(50% - 50cqw);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -1583,7 +1586,7 @@ h1 {
 
   .film img {
     height: 240px;
-    max-width: 78vw;
+    max-width: 78cqw;
   }
 
   .film-toggle {
