@@ -270,7 +270,9 @@ h1 {
 .lede {
   margin-top: 12px;
   color: var(--muted);
+  font-size: 17px;
   max-width: 34em;
+  text-wrap: pretty;
 }
 
 .contact {
@@ -523,8 +525,10 @@ h1 {
 }
 
 .others h2 {
-  font-size: 16px;
-  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .others .roles li > span:first-child b {
@@ -810,7 +814,11 @@ h1 {
 
   .roles .yrs {
     text-align: left;
-    font-size: 15px;
+    font-size: 14px;
+  }
+
+  .roles .note {
+    margin-top: 6px;
   }
 }
 
@@ -1117,6 +1125,90 @@ h1 {
   }
 }
 
+.mailsplit {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+  background: var(--fg);
+  box-shadow: 0 6px 16px -8px rgb(20 22 40 / 0.5);
+}
+
+.mailbtn,
+.mailcopy {
+  color: var(--bg);
+  transition: background-color 150ms ease-out;
+}
+
+.mailbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mailbtn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.mailsplit:has(.mailcopy:not([hidden])) .mailbtn {
+  padding: 0 14px 0 18px;
+  border-radius: 999px 0 0 999px;
+}
+
+.mailcopy {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--bg) 22%, transparent);
+}
+
+.mailcopy[hidden] {
+  display: none;
+}
+
+.mailcopy.failed {
+  cursor: default;
+}
+
+.mailcopy .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.mailbtn:hover,
+.mailcopy:hover {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.mailsplit :is(.mailbtn, .mailcopy):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* One gallery pill follows the intro instead of sitting on the photo's bottom edge. */
+.stage .reach {
+  margin-top: 24px;
+}
+
+.stage .reach .galpick {
+  margin-top: 0;
+}
+
 /* Gallery link: raunio.kuvat.fi, with the organization galleries one hover or tap away. */
 .galpick {
   position: relative;
@@ -1140,6 +1232,15 @@ h1 {
   font-weight: 500;
   text-decoration: none;
   transition: color 150ms ease-out;
+}
+
+.galpick .cta-link {
+  gap: 10px;
+}
+
+.galpick .cta-link .icon {
+  width: 15px;
+  height: 15px;
 }
 
 .galpick .cta-link:hover {
@@ -1256,7 +1357,13 @@ h1 {
 
 /* The strip bleeds to the window's edges and drifts left on a loop. Visitors can drag or swipe it. */
 .film-wrap {
-  margin-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+}
+
+.film-wrap + .section {
+  margin-top: 56px;
 }
 
 .film {
@@ -1299,6 +1406,21 @@ h1 {
   margin: 0 12px 0 0;
 }
 
+.film a {
+  display: block;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.film.dragging a {
+  cursor: grabbing;
+}
+
+.film a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .film img {
   display: block;
   width: auto;
@@ -1315,6 +1437,7 @@ h1 {
 }
 
 .film-nav {
+  order: 1;
   display: flex;
   justify-content: flex-end;
   margin-top: 8px;
@@ -1366,6 +1489,11 @@ h1 {
 /* Photography and stage lighting sections. */
 .p-lights .section > h2 {
   margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--fg);
 }
 
 .p-lights figcaption {
@@ -1384,7 +1512,11 @@ h1 {
 }
 
 .org-row {
-  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 32px;
 }
 
 .org-logos {
@@ -1403,7 +1535,7 @@ h1 {
 }
 
 .org-count {
-  margin: 10px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
 }
@@ -1452,6 +1584,7 @@ h1 {
 
 .show-head h3 {
   margin: 0;
+  text-wrap: balance;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
@@ -1492,47 +1625,193 @@ h1 {
 
 .about {
   margin-top: 10px;
+  text-wrap: pretty;
   max-width: 34em;
   font-size: 15px;
 }
 
-.spec {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 6px 16px;
-  margin-top: 12px;
-  font-size: 15px;
-}
-
-.spec dt {
+.desk {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
   color: var(--muted);
+  font-size: 14px;
+  text-wrap: pretty;
 }
 
-.rig {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* One line tall, so the icon centers on the first line when the console name wraps. */
+.desk .icon {
+  width: 13px;
+  height: 1lh;
+  flex: none;
+  align-self: flex-start;
 }
 
-.rig li {
-  display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr) auto;
-  gap: 0 8px;
+/* The page ends on the call to action. */
+.section .show:last-child {
+  border-bottom: 0;
 }
 
-.rig .qty,
-.rig .watt {
+.closing {
+  margin-top: 104px;
+}
+
+/* The update date sits low on the stage floor, out of the finale's way. */
+body.p-lights {
+  padding-bottom: 32px;
+}
+
+.closing h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.closing p {
+  margin-top: 14px;
+  max-width: 34em;
+  font-size: 17px;
+  text-wrap: pretty;
+}
+
+.closing .mailsplit {
+  margin-top: 26px;
+}
+
+/* The closing sits in the R10's viewfinder; the frame closes in on the address while it has hover or focus. */
+@property --inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.vf {
+  --mark: 22px;
+  --inset: 0px;
+  position: relative;
+  margin-inline: -40px;
+  padding: 44px 40px;
+  transition: --inset 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vf:has(.mailsplit :is(:hover, :focus-visible)) {
+  --inset: 7px;
+}
+
+.vf::before {
+  --m: linear-gradient(#000, #000);
+  content: "";
+  position: absolute;
+  inset: var(--inset);
+  background: color-mix(in srgb, var(--fg) 42%, transparent);
+  mask:
+    var(--m) top left / var(--mark) 1.5px no-repeat,
+    var(--m) top left / 1.5px var(--mark) no-repeat,
+    var(--m) top right / var(--mark) 1.5px no-repeat,
+    var(--m) top right / 1.5px var(--mark) no-repeat,
+    var(--m) bottom left / var(--mark) 1.5px no-repeat,
+    var(--m) bottom left / 1.5px var(--mark) no-repeat,
+    var(--m) bottom right / var(--mark) 1.5px no-repeat,
+    var(--m) bottom right / 1.5px var(--mark) no-repeat;
+  pointer-events: none;
+  transition: background-color 160ms ease-out;
+}
+
+.vf:has(.mailsplit :is(:hover, :focus-visible))::before {
+  background-color: var(--accent);
+}
+
+/* Film edge print: the strip holds frames 1 to 20, so the closing is the next, unexposed one. */
+.edge {
+  position: absolute;
+  right: calc(var(--inset) + var(--mark) + 14px);
+  bottom: var(--inset);
+  display: flex;
+  align-items: center;
+  translate: 0 50%;
   color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
 
-.rig .watt {
-  white-space: nowrap;
-  text-align: right;
+.edge i {
+  margin: 0 3px 0 18px;
+  border-block: 3.5px solid transparent;
+  border-left: 6px solid currentColor;
+}
+
+/* A copied address fires the pill like a speedlight: a white pop that decays. */
+.mailsplit {
+  position: relative;
+}
+
+.mailsplit.fired::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  pointer-events: none;
+  animation: fire 700ms both;
+}
+
+@keyframes fire {
+  0%,
+  9% {
+    opacity: 0.95;
+    box-shadow: 0 0 28px 8px rgb(255 255 255 / 0.85);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 64px 20px rgb(255 255 255 / 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .closing {
+    margin-top: 80px;
+  }
+
+  .closing h2 {
+    font-size: 28px;
+  }
+
+  .vf {
+    --mark: 16px;
+    margin-inline: -8px;
+    padding: 32px 20px;
+  }
+
+  .edge {
+    right: calc(var(--inset) + var(--mark) + 10px);
+  }
+}
+
+/* Room below the finale, so it can scroll up to the middle of the window. */
+.closing {
+  padding-bottom: max(144px, calc(50svh - 200px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf {
+    transition: none;
+  }
+
+  .mailsplit.fired::after {
+    animation: none;
+  }
 }
 
 .p-lights .site-foot {
-  margin-top: 64px;
+  margin-top: 0;
 }
 
 /* On a phone one wash, from off screen at the top right, aimed past the photo onto the title and intro. */
@@ -1581,8 +1860,8 @@ h1 {
     gap: 0;
   }
 
-  .film-wrap {
-    margin-bottom: 48px;
+  .film-wrap + .section {
+    margin-top: 48px;
   }
 
   .film img {
@@ -1609,10 +1888,6 @@ h1 {
   .show-pic img {
     width: 100%;
     aspect-ratio: 4 / 3;
-  }
-
-  .spec {
-    grid-template-columns: 72px minmax(0, 1fr);
   }
 
   .gear-list li {
@@ -1811,6 +2086,8 @@ h1 {
   body::after,
   .rig-lights,
   .flash,
+  .edge,
+  .vf::before,
   .ledbars,
   .galpick,
   .film-copy,
