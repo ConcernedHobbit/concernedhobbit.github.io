@@ -104,7 +104,7 @@ body {
 }
 
 /* Stage gels: red, teal, amber. */
-.p-hobbies {
+.p-lights {
   --wash-a: light-dark(rgb(239 68 68 / 0.22), rgb(220 38 38 / 0.22));
   --wash-b: light-dark(rgb(20 184 166 / 0.24), rgb(13 148 136 / 0.24));
   --wash-c: light-dark(rgb(245 158 11 / 0.16), rgb(217 119 6 / 0.12));
@@ -905,10 +905,10 @@ h1 {
   }
 }
 
-/* Hobbies: stage lights in the hero. Two washes from off screen above the corners, the flash firing up out of the
+/* Lights: stage lights in the hero. Two washes from off screen above the corners, the flash firing up out of the
    photo toward the name, and LED-bar cells either side of the portrait. Each wash and the LED bars have a second
    layer in a neighboring hue that fades in and out very slowly. */
-.p-hobbies {
+.p-lights {
   --beam-l: light-dark(rgb(239 68 68 / 0.12), rgb(248 113 113 / 0.15));
   --beam-l-alt: light-dark(rgb(236 72 153 / 0.11), rgb(244 114 182 / 0.14));
   --beam-r: light-dark(rgb(20 184 166 / 0.13), rgb(45 212 191 / 0.13));
@@ -922,12 +922,12 @@ h1 {
 }
 
 @media (prefers-color-scheme: dark) {
-  .p-hobbies {
+  .p-lights {
     --light-blend: screen;
   }
 }
 
-.p-hobbies .site {
+.p-lights .site {
   position: relative;
   z-index: 2;
 }
@@ -1363,16 +1363,16 @@ h1 {
 }
 
 /* Photography and stage lighting sections. */
-.p-hobbies .section > h2 {
+.p-lights .section > h2 {
   margin-bottom: 4px;
 }
 
-.p-hobbies figcaption {
+.p-lights figcaption {
   font-size: 13px;
   color: var(--muted);
 }
 
-.p-hobbies .film figcaption {
+.p-lights .film figcaption {
   color: var(--fg);
 }
 
@@ -1530,7 +1530,7 @@ h1 {
   text-align: right;
 }
 
-.p-hobbies .site-foot {
+.p-lights .site-foot {
   margin-top: 64px;
 }
 
