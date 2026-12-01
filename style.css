@@ -362,70 +362,88 @@ h1 {
   position: relative;
   display: inline-block;
   margin-top: 16px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
+/* Measured like the outlined split pill on Lights: 44px tall, 18px inset, 15px icon, 12px chevron. */
 .mailpick summary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 0 16px 0 18px;
   border-radius: 999px;
   cursor: pointer;
   list-style: none;
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
-  box-shadow: inset 0 0 0 1px var(--muted);
-  transition: box-shadow 150ms ease-out;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent);
+  transition: color 150ms ease-out;
 }
 
 .mailpick summary::-webkit-details-marker {
   display: none;
 }
 
-.mailpick summary:hover,
-.mailpick[open] summary {
-  box-shadow: inset 0 0 0 1px var(--accent);
+@media (hover: hover) {
+  .mailpick summary:hover {
+    color: var(--accent);
+  }
+}
+
+.mailpick summary:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 .mailpick .icon {
-  width: 16px;
-  height: 16px;
-  opacity: 0.8;
+  width: 15px;
+  height: 15px;
 }
 
 .mailpick summary .icon:last-child {
-  width: 14px;
-  height: 14px;
-  color: var(--fg);
-  transition: transform 150ms ease-out;
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 150ms ease-out;
 }
 
 .mailpick[open] summary .icon:last-child {
+  color: var(--fg);
   transform: rotate(180deg);
 }
 
-.slot {
+/* The organization part of the address stays blurred, tinted toward the wash, until a menu row names it. */
+.slot:empty::before {
+  content: attr(data-placeholder);
   display: inline-block;
-  width: 4.5em;
-  height: 1em;
-  margin: 0 2px;
-  vertical-align: -0.2em;
-  border-bottom: 1.5px dashed var(--muted);
+  padding-inline: 1px;
+  color: color-mix(in srgb, var(--muted) 72%, rgb(from var(--wash-a) r g b));
+  filter: blur(2.6px);
+  user-select: none;
+  transition: filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mailpick[open] .slot {
-  border-bottom-color: var(--accent);
+@media (hover: hover) {
+  .mailpick summary:hover .slot:empty::before {
+    filter: blur(1.6px);
+  }
 }
 
-/* The menu row under the pointer or focus fills the blank with its domain. */
+/* The menu row under the pointer or focus brings its domain into focus. */
 .slot.filled {
-  width: auto;
-  height: auto;
-  margin: 0;
-  vertical-align: baseline;
-  border-bottom: 0;
   color: var(--accent);
   font-weight: 600;
+  animation: unblur 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes unblur {
+  from {
+    filter: blur(3px);
+    opacity: 0.4;
+  }
 }
 
 .mailpick .menu li {
@@ -469,12 +487,13 @@ h1 {
   color: var(--accent);
 }
 
+/* The menu takes its own width, not the pill's, so the copy buttons stay put while the pill grows. */
 .mailpick .menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   z-index: 20;
-  min-width: 100%;
+  width: max-content;
   list-style: none;
   padding: 6px;
   border-radius: 14px;
@@ -486,9 +505,7 @@ h1 {
 
 .mailpick .menu a {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 24px;
   padding: 8px 10px;
   border-radius: 9px;
   text-decoration: none;
@@ -509,30 +526,24 @@ h1 {
   font-weight: 600;
 }
 
-.mailpick .menu .who {
-  font-size: 14px;
-  color: var(--muted);
-}
-
 .print-only {
   display: none;
 }
 
-/* Organizations with one role each: one line per organization. */
-.others {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
+/* Organizations with one role each: one entry, its tile an outline with a group icon rather than a logo. */
+.tile.tile-group {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  color: var(--muted);
 }
 
-.others h2 {
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
+.tile-group .icon {
+  width: 18px;
+  height: 18px;
 }
 
 .others .roles li > span:first-child b {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .btn {
@@ -649,6 +660,15 @@ h1 {
   text-wrap: balance;
 }
 
+/* Organization names link to their own sites; the underline appears on hover with the accent. */
+:is(.org-head h2, .others b) a {
+  text-decoration-color: transparent;
+}
+
+:is(.org-head h2, .others b) a:hover {
+  text-decoration-color: currentColor;
+}
+
 .org-head .yrs {
   align-self: center;
 }
@@ -715,8 +735,119 @@ h1 {
   color: var(--muted);
 }
 
-.roles li.past .yrs {
-  color: color-mix(in srgb, var(--muted) 75%, var(--bg));
+/* JCV: every role in one ink between the heading and the years; the dot alone marks status. */
+.p-jcv .roles li > span:first-child {
+  color: color-mix(in srgb, var(--fg) 45%, var(--muted));
+  text-wrap: pretty;
+}
+
+/* JCV: a soft dot in the logo column marks the roles held now; a ring marks upcoming ones. */
+.p-jcv .roles li {
+  position: relative;
+}
+
+.p-jcv .roles li:is(.now, .next)::before,
+.legend span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.p-jcv .roles li:is(.now, .next)::before {
+  position: absolute;
+  left: -36.5px;
+  top: calc(5px + 0.5lh - 2.5px);
+}
+
+.p-jcv .roles li.next::before,
+.legend .next::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Lesser past roles fold under one line that sits in the list like a role. */
+.fold {
+  margin-left: 54px;
+  interpolate-size: allow-keywords;
+}
+
+.fold summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -46px;
+  padding: 5px 0 5px 46px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary > span:first-of-type {
+  flex: 1;
+}
+
+.fold summary:hover {
+  color: var(--fg);
+}
+
+/* The row reaches into the dot column for its chevron, so the label lines up with the role titles. */
+.fold summary .icon {
+  position: absolute;
+  left: 6px;
+  width: 12px;
+  height: 12px;
+  transition: transform 200ms ease-out;
+}
+
+.fold[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.fold[open] summary .yrs {
+  visibility: hidden;
+}
+
+.fold .roles {
+  margin: 0;
+}
+
+.fold::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    content-visibility 320ms allow-discrete;
+}
+
+.fold[open]::details-content {
+  block-size: auto;
+}
+
+@media (pointer: coarse) {
+  .fold summary {
+    padding-block: 11px;
+  }
 }
 
 .roles .note {
@@ -768,12 +899,11 @@ h1 {
 
   .mailpick .menu {
     right: 0;
+    width: auto;
   }
 
-  .mailpick .menu a {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+  .mailpick .menu li > a {
+    min-width: 0;
     white-space: normal;
   }
 
@@ -803,8 +933,40 @@ h1 {
     gap: 8px;
   }
 
-  .org-head + .roles {
-    margin-left: 0;
+  .org-head + .roles,
+  .fold {
+    margin-left: 14px;
+  }
+
+  /* Organization years drop under the name, as role years do, so long names keep the width. */
+  .p-jcv .org-head {
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+  }
+
+  .p-jcv .org-head .yrs {
+    grid-column: 2;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .org-head :is(h2, h3) {
+    overflow-wrap: break-word;
+  }
+
+  .p-jcv .roles li:is(.now, .next)::before {
+    left: -11.5px;
+  }
+
+  .fold summary {
+    margin-left: -21px;
+    padding-left: 21px;
+  }
+
+  .fold summary .icon {
+    left: 7px;
+    width: 10px;
+    height: 10px;
   }
 
   .roles li {
@@ -825,6 +987,10 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  .slot.filled {
+    animation: none;
   }
 }
 
@@ -914,6 +1080,29 @@ h1 {
   }
 }
 
+/* On the narrowest phones the menu pill keeps only its icon; the page title already names the page. */
+@media (max-width: 400px) {
+  .navpick summary {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .navpick summary > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .navpick .menu {
+    left: auto;
+    min-width: 12rem;
+  }
+}
+
 /* Lights: stage lights in the hero. Two washes from off screen above the corners, the flash firing up out of the
    photo toward the name, and LED-bar cells either side of the portrait. Each wash and the LED bars have a second
    layer in a neighboring hue that fades in and out very slowly. */
@@ -962,6 +1151,13 @@ h1 {
 /* The photo shifts sideways so the flash head sits under the middle of the name. */
 .stage > .portrait {
   margin: 0 0 0 var(--photo-shift, -18px);
+}
+
+/* Until the window is wide enough to show the whole shift, the photo keeps 8px from its edge. */
+@media (max-width: 720px) {
+  .stage {
+    --photo-shift: -8px;
+  }
 }
 
 .stage .portrait img {
@@ -1371,6 +1567,7 @@ h1 {
   margin-left: calc(50% - 50cqw);
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scroll-padding-inline: 24px;
   scrollbar-width: none;
   cursor: grab;
   -webkit-user-select: none;
@@ -1418,7 +1615,12 @@ h1 {
 
 .film a:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: -2px;
+}
+
+/* A keyboard visitor sees the focused photo whole, even at the strip's ends. */
+.film:has(:focus-visible) {
+  mask-image: none;
 }
 
 .film img {
@@ -1437,7 +1639,6 @@ h1 {
 }
 
 .film-nav {
-  order: 1;
   display: flex;
   justify-content: flex-end;
   margin-top: 8px;
@@ -1512,32 +1713,59 @@ h1 {
 }
 
 .org-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
   margin-top: 32px;
 }
 
+/* A quiet logo wall: one-color marks, dim at rest, brighter under the pointer.
+   The blend drops each mark's light parts into the page, so inner details survive. */
 .org-logos {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 16px 36px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.org-logos .tile {
-  width: 48px;
-  height: 48px;
-  border-radius: 11px;
+.mark {
+  display: block;
+  border-radius: 4px;
+}
+
+.mark img {
+  display: block;
+  width: auto;
+  height: 44px;
+  filter: grayscale(1) brightness(0.7) contrast(3);
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  transition: opacity 150ms ease-out;
+}
+
+a.mark:hover img,
+a.mark:focus-visible img {
+  opacity: 0.85;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mark img {
+    filter: grayscale(1) brightness(0.7) contrast(3) invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.55;
+  }
 }
 
 .org-count {
-  margin: 0;
+  margin: 20px 0 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .org-logos {
+    gap: 16px 28px;
+  }
 }
 
 .gear {
@@ -1688,12 +1916,14 @@ body.p-lights {
   initial-value: 0px;
 }
 
+/* The frame reaches up to 40px past the column, but stays 8px inside the window. */
 .vf {
   --mark: 22px;
   --inset: 0px;
+  --out: min(40px, calc(50cqw - 50% - 8px));
   position: relative;
-  margin-inline: -40px;
-  padding: 44px 40px;
+  margin-inline: calc(-1 * var(--out));
+  padding: 44px max(20px, var(--out));
   transition: --inset 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1786,8 +2016,7 @@ body.p-lights {
 
   .vf {
     --mark: 16px;
-    margin-inline: -8px;
-    padding: 32px 20px;
+    padding-block: 32px;
   }
 
   .edge {
@@ -2102,6 +2331,12 @@ body.p-lights {
     text-decoration: none;
   }
 
+  .mark img {
+    filter: grayscale(1) brightness(0.7) contrast(3);
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
   .print-only {
     display: block;
     margin-top: 8pt;
@@ -2154,6 +2389,24 @@ body.p-lights {
 
   .roles li {
     padding: 1pt 0;
+  }
+
+  .p-jcv .roles li:is(.now, .next)::before,
+  .legend span::before {
+    print-color-adjust: exact;
+  }
+
+  .p-jcv .roles li:is(.now, .next)::before {
+    top: calc(1pt + 0.5lh - 2.5px);
+  }
+
+  .fold summary {
+    display: none;
+  }
+
+  .fold::details-content {
+    content-visibility: visible;
+    block-size: auto;
   }
 
   .section + .section {
