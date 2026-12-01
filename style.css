@@ -97,7 +97,8 @@ body {
   --wash-c: light-dark(rgb(163 230 53 / 0.16), rgb(101 163 13 / 0.14));
 }
 
-.p-home {
+.p-home,
+.p-404 {
   --wash-a: light-dark(rgb(251 146 60 / 0.28), rgb(245 158 11 / 0.13));
   --wash-b: light-dark(rgb(244 114 182 / 0.24), rgb(190 24 93 / 0.18));
   --wash-c: light-dark(rgb(167 139 250 / 0.2), rgb(124 58 237 / 0.2));
@@ -1638,6 +1639,147 @@ h1 {
   .film-copy,
   .film-nav {
     display: none;
+  }
+}
+
+/* 404: the big number takes the portrait's place in the hero; the way out stacks under it like the home page's links. */
+.notfound {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 96px 0 48px;
+}
+
+.notfound .big {
+  position: relative;
+  width: fit-content;
+  font-size: 104px;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+}
+
+.notfound .big span {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgb(251 146 60),
+    rgb(244 114 182) 50%,
+    rgb(167 139 250)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A wash of light spills out of the 0 over the way out, flickering now and then like an old lamp. */
+.notfound {
+  isolation: isolate;
+}
+
+.spill {
+  position: absolute;
+  z-index: -1;
+  top: 86%;
+  left: calc(50% + 0.12em);
+  width: 1000px;
+  height: 1000px;
+  margin-left: -500px;
+  transform-origin: 50% 0;
+  transform: rotate(-60deg);
+  pointer-events: none;
+  --c: light-dark(rgb(244 114 182 / 0.22), rgb(244 114 182 / 0.16));
+  background: conic-gradient(
+    from 146deg at 50% 0,
+    transparent 0deg,
+    var(--c) 18deg,
+    var(--c) 50deg,
+    transparent 68deg
+  );
+  mask-image: radial-gradient(circle at 50% 0, #000 30%, transparent 62%);
+  animation: flicker 9s linear infinite;
+}
+
+.spill.alt {
+  --c: light-dark(rgb(167 139 250 / 0.2), rgb(167 139 250 / 0.15));
+  opacity: 0;
+  animation: gel-drift 17s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  61%,
+  63.5%,
+  66%,
+  100% {
+    opacity: 1;
+  }
+
+  62% {
+    opacity: 0.55;
+  }
+
+  64.5% {
+    opacity: 0.8;
+  }
+}
+
+.notfound h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.notfound p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.notfound .cta {
+  margin-top: 24px;
+}
+
+.notfound .reach {
+  flex-direction: column;
+  margin-top: 28px;
+}
+
+@media (max-width: 560px) {
+  .notfound {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 48px 0 36px;
+  }
+
+  .notfound .big {
+    font-size: 80px;
+  }
+
+  /* On phones the wash comes in from the right edge, as the Lights page beams do. */
+  .notfound {
+    position: relative;
+  }
+
+  .notfound .big {
+    position: static;
+  }
+
+  .spill {
+    top: 32%;
+    left: calc(100% + 16px);
+    transform: rotate(60deg);
+  }
+
+  .notfound h1 {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spill {
+    animation: none;
   }
 }
 
