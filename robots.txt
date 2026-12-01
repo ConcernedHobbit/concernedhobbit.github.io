@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raunio.me/sitemap.xml

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://raunio.me/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/cv/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/cv/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/jcv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/jcv/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/jcv/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/lights/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/lights/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/valot/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/fi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/fi/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/cv/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/cv/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/fi/jcv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/jcv/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/jcv/" />
+  </url>
+  <url>
+    <loc>https://raunio.me/fi/valot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raunio.me/lights/" />
+    <xhtml:link rel="alternate" hreflang="fi" href="https://raunio.me/fi/valot/" />
+  </url>
+</urlset>
